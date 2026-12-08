@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+*.log
+
+# Local run output
+/output/
+entry.txt
+
+# OS
+.DS_Store
