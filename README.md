@@ -1,28 +1,29 @@
-# Solana's Lowest Price in the Next 24 Hours
+# SOL Lowest Price in the Next 24 Hours
 
 [![make.fun](https://make.fun/badge/u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b.svg)](https://make.fun/bounty/u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b)
-[![rank](https://make.fun/badge/u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b/Kroco365/sol-lowest-price-24h/rank.svg)](https://make.fun/bounty/u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b)
-[![reward](https://make.fun/badge/u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b/Kroco365/sol-lowest-price-24h/reward.svg)](https://make.fun/bounty/u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b)
+[![make.fun rank](https://make.fun/badge/u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b/Kroco365/sol-lowest-price-24h/rank.svg)](https://make.fun/bounty/u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b)
+[![make.fun reward](https://make.fun/badge/u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b/Kroco365/sol-lowest-price-24h/reward.svg)](https://make.fun/bounty/u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b)
 
-Entry for the make.fun bounty [Prediction: Solana's Lowest Price in the Next 24 Hours](https://make.fun/bounty/u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b).
+Entry for the [make.fun bounty](https://make.fun/bounty/u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b): one line predicting Solana's lowest price in USD over the next 24 hours, with a short reason.
 
 ## The call
 
-> SOL's 24-hour low is $57.85 — today's $58.72 floor breaks as the bounce off the $53.95 weekly low fades below $60.
+> SOL bottoms at $58.42 in the next 24 hours — breaks the $58.68 24h low after failing $61.09.
 
-One exact number, one concrete reason: the $58.72 low set today gives way while the bounce off the $53.95 weekly low stalls under $60.
+## Why this number
 
-The line is 114 characters, inside the sealed scorer's 1–180 character gate.
+Checked live on 9 Dec 2026 (CoinGecko): SOL was trading near $59.92, with a 24-hour low of $58.68 and a 24-hour high of $61.09. The rally was rejected at the $61.09 high, so the call is that momentum rolls over and the recent $58.68 low gives way, with SOL dipping to $58.42 before buyers step back in.
 
-## Grounding (live, 8 Dec 2026 ~21:22 WIB, CoinGecko)
+## How it runs
 
-- SOL: **$59.74**
-- 24h range: **$58.72 – $62.13** (−1.83% on the day)
-- 7d range: **$53.95 – $73.65** — a sharp sell-off from the $73 area to a $53.95 weekly low, now retracing
+`main.py` is deterministic and needs no network: the predicted low is baked in as a constant chosen from the live data above. Running it writes the one-line entry to `/output/entry.txt`.
 
-## How it works
+```sh
+python3 main.py
+cat /output/entry.txt
+```
 
-`main.py` is deterministic and makes no network calls: the call is baked in as a constant, and the program writes the single line to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt` when the harness sets it). Running it twice produces byte-identical output.
+The output is byte-identical on every run, and the line is 92 characters — inside the 1–180 character gate.
 
 ## License
 
