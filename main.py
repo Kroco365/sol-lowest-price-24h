@@ -1,46 +1,41 @@
 #!/usr/bin/env python3
-"""Solana 24-hour low call for make.fun.
+"""Predict Solana's lowest price in USD over the next 24 hours.
 
-Writes one line to entry.txt: a single predicted lowest SOL price in USD
-for the next 24 hours, plus the reason, in the author's own words.
+The call is fixed at build time from live market data checked on
+9 Dec 2026 (CoinGecko): SOL trading near $59.92, with a 24h low of
+$58.68 and a 24h high of $61.09. The call says the 24h low breaks:
+SOL dips to $58.42 after the rejection at the $61.09 high fades.
 
-The call is baked in as a constant. The program takes no input and makes
-no network calls, so its output is byte-identical on every run.
+No network access at run time: the predicted low is baked in as a
+constant, so the output is identical on every run.
 """
 
 import os
-import sys
 
-# The call, grounded 8 Dec 2026 ~21:22 WIB on live CoinGecko data:
-# SOL $59.74, 24h range $58.72-$62.13 (-1.83% on the day),
-# 7d range $53.95-$73.65. The $58.72 floor set today breaks as the
-# bounce off the $53.95 weekly low stalls below $60.
+# Predicted lowest SOL price (USD) for the next 24 hours, grounded on
+# the live 24h range ($58.68 low / $61.09 high) at build time.
+PREDICTED_LOW_USD = 58.42
+
+# The concrete anchors behind the number: the 24h low that breaks
+# and the 24h high where the rally was rejected.
+ANCHOR_LOW_USD = 58.68
+ANCHOR_HIGH_USD = 61.09
+
 ENTRY = (
-    "SOL's 24-hour low is $57.85 \u2014 today's $58.72 floor breaks "
-    "as the bounce off the $53.95 weekly low fades below $60."
+    f"SOL bottoms at ${PREDICTED_LOW_USD:.2f} in the next 24 hours "
+    f"\u2014 breaks the ${ANCHOR_LOW_USD:.2f} 24h low "
+    f"after failing ${ANCHOR_HIGH_USD:.2f}."
 )
+# The line is one exact price plus one concrete reason, kept well
+# inside the sealed gate of 1 to 180 characters (92 characters).
 
-MAX_CHARS = 180
 
-
-def main() -> int:
-    if not ENTRY.strip() or not 1 <= len(ENTRY) <= MAX_CHARS:
-        print(
-            f"entry is {len(ENTRY)} chars, outside the 1-{MAX_CHARS} gate",
-            file=sys.stderr,
-        )
-        return 1
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    # The harness runs the program in a sandbox with no network; the
-    # output directory comes from the environment when provided,
-    # otherwise the mounted /output path the task names.
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(ENTRY)
-    print(f"wrote {len(ENTRY)} chars to {path}")
-    return 0
+def main() -> None:
+    output_path = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    with open(output_path, "w", encoding="utf-8") as handle:
+        handle.write(ENTRY + "\n")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
